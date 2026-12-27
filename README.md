@@ -2,7 +2,7 @@
 
 An open-world browser game set in Karachi, built with three.js. Fly, drive and fight drones over Rashid Minhas Road, Gulshan-e-Iqbal and the rest of the city, then travel to Islamabad.
 
-This is an original fan-made game. Building looks, map positions, people and events are fictional or approximate. Costumes and car shapes are our own designs. Some roads were checked against OpenStreetMap, © OpenStreetMap contributors.
+This is an original fan-made game. Building looks, map positions, people and events are fictional or approximate. Costumes are our own designs. Car models and photo textures come from the artists listed under Credits. Some roads were checked against OpenStreetMap, © OpenStreetMap contributors.
 
 ## Islamabad
 
@@ -28,11 +28,12 @@ Then open http://localhost:8000 in Chrome, Edge, Firefox or Safari. The game nee
 
 ## Controls on a computer
 
-Every key can be changed in the pause menu.
+Every key can be changed in Settings, which is on the start page and in the pause menu. Settings also has picture quality, view distance, shadows, field of view, sound and mouse speed.
 
 | Key | Action |
 | --- | --- |
-| W A S D, mouse | Move or drive, look around |
+| W A S D or arrow keys | Move or drive |
+| Mouse | Look around |
 | Left, right, middle mouse button | Fire, aim closer, grab and throw |
 | Wheel | Change gun, or camera distance in a car |
 | Shift | Run, fly fast, nitro |
@@ -57,6 +58,9 @@ A game controller with the standard layout also works. Phones and tablets get to
 | `js/isbdata.js`, `js/isb.js` | Islamabad's sectors and roads, landmarks, hills, airports and planes |
 | `js/build.js`, `js/world.js`, `js/places.js`, `js/instances.js` | Buildings, streets, landmarks and drawing many objects at once |
 | `js/graphics.js` | Lighting, reflections and color grading |
+| `js/photo.js`, `tex/` | Photo textures for roads, paving, walls, grass, bark and leaves |
+| `js/models.js`, `js/cars/` | Loads the packed car models, each with three levels of detail |
+| `js/settings.js` | Settings screen and credits |
 | `js/cars.js`, `js/actors.js`, `js/costumes.js`, `js/life.js` | Vehicles, people and street life |
 | `js/controls.js`, `js/desk.js`, `js/icons.js` | Touch, keyboard, mouse and controller input |
 | `js/heroes.js` | Powers, guns, flying, the jet and the plane |
@@ -67,3 +71,28 @@ A game controller with the standard layout also works. Phones and tablets get to
 The scripts are loaded in order and share one scope, so a new top-level name must not repeat one in another file.
 
 `js/three.min.js` is [three.js](https://threejs.org) r160, under the MIT license.
+
+## Credits
+
+Car models, listed on Sketchfab as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were simplified, recolored and packed for this game, and some fronts were changed:
+
+- [Toyota Hilux, 2022](https://sketchfab.com/3d-models/82bd37c5065040098fb0b86e07fcb959) by BHP3D
+- [Toyota Corolla E180](https://sketchfab.com/3d-models/36f95efb0585464cae43a25a3b3392e8) by Armored Wave
+- [Honda Civic Type R](https://sketchfab.com/3d-models/fb35ab79436b4805a46049d83bcf7c40) by RBLXSupercars
+- [Toyota Prado](https://sketchfab.com/3d-models/d314ebc5f7b94f4fb1ee98a207b0ce34) by sultan (s122)
+- [Toyota RAV4 GR-S](https://sketchfab.com/3d-models/5d2b87c956a74a1cb9cd53f434e5f1ce) by Nazh Design
+- [Kia Sportage](https://sketchfab.com/3d-models/212016fe1b8b47fda3d0c30e1a22af2f) by xnova360
+- [Suzuki Alto K10](https://sketchfab.com/3d-models/e45dbd5e86df4090abf1651e74447e1f) by BHP3D
+- [Suzuki Vitara Brezza](https://sketchfab.com/3d-models/1a5cbddc8acb457e9d896d7345fd07d8) by BHP3D
+- [Honda Odyssey](https://sketchfab.com/3d-models/175ce6fbbb11469ab068965ce4854554) by MattDoesBlender
+- [Ford Explorer](https://sketchfab.com/3d-models/3db29278d23c42ab80cc14808a69e828) by KWHNDR
+- [Porsche Cayenne Turbo GT, used for the Audi Q8](https://sketchfab.com/3d-models/74fbea5a4dfc4197839fdd2bf654369a) by Ddiaz Design
+- [Range Rover Sport, used for the Jaecoo J7](https://sketchfab.com/3d-models/640826210d2a4be9ae6e638fec1e84fa) by Unn Interativa
+- [Mercedes G-Class W463](https://sketchfab.com/3d-models/1a2a52b16cad4e618af347461817895c) by Lexyc16
+- [Porsche 911 (930) Turbo](https://sketchfab.com/3d-models/8568d9d14a994b9cae59499f0dbed21e) by Karol Miklas
+- [Chevrolet Camaro SS](https://sketchfab.com/3d-models/e0dc72a58f01413b8b9ba67e2bd09344) by andikapratamaw
+- [Nissan GT-R R35 Nismo](https://sketchfab.com/3d-models/9cfbe4727b7f4af0a11772687c4a1f59) by vecarz
+
+Photo textures and the scanned tree behind the leaf texture are from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), under CC0.
+
+Car names and badges belong to their makers, who have no part in this game.

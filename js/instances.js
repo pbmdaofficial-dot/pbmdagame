@@ -43,7 +43,9 @@ class IB extends GB {
   ball(x, y, z, r, ry, col) { this.put('ball', x, y, z, r, ry, r, 0, col, 2); }
   pack() { const o = []; for (const k in this.rec) { const [key, t] = k.split('|'), r = this.rec[k]; o.push({ key, tier: +t, n: r.m.length / 16, m: new Float32Array(r.m), c: new Float32Array(r.c), l: new Float32Array(r.l), r: new Float32Array(r.r) }); } return o; }
 }
-const WHITE = [1, 1, 1], CAR_KINDS = ['mehran', 'mehran', 'alto', 'sedan', 'sedan', 'civic', 'suv', 'sportage', 'fortuner', 'porsche', 'van', 'bike', 'bike', 'rickshaw'];
+const WHITE = [1, 1, 1], CAR_KINDS = ['alto', 'alto', 'sedan', 'sedan', 'civic', 'hilux', 'suv', 'sportage', 'fortuner', 'c3', 'j7', 'odyssey', 'bike', 'bike', 'rickshaw'];
+// a parked car as one mesh: paint takes the instance colour
+function parkedGeo(t) { const g = new GB(); const G = vehGeo(t, 1), dark = rgb('#1c262d'); if (G.pa) g.geo(G.pa, M4(0, 0, 0), WHITE); if (G.gl) g.geo(G.gl, M4(0, 0, 0), dark); const own = (q, m) => { const n = g.p.length / 3; g.geo(q, m, WHITE); const c = q.attributes.color; for (let i = 0; i < c.count; i++) { g.c[(n + i) * 3] = c.getX(i); g.c[(n + i) * 3 + 1] = c.getY(i); g.c[(n + i) * 3 + 2] = c.getZ(i); } }; own(G.de, M4(0, 0, 0)); G.wheels.forEach((w, i) => own(G.wg[i], M4(w[0], w[1], w[2]))); if (G.hd) g.geo(G.hd, M4(0, 0, 0), rgb('#fff6df')); if (G.tl) g.geo(G.tl, M4(0, 0, 0), rgb('#b01010'));  return g.mesh(null).geometry; }
 function buildPools() {
   beamPools();
   instMat = wallMaterial(); pools.wall = new Pool(unitBox(), instMat, true); pools.sheet = new Pool(unitBox(true), instMat, true);
@@ -52,7 +54,7 @@ function buildPools() {
   [.1, .22, .36, .5, .7, .92].forEach((k, i) => proto('tree' + i, g => tree(g, 0, 0, k, 1))); for (let i = 0; i < 6; i++) pools['tree' + i].leafy = 1; for (let i = 0; i < 3; i++) { proto('shrub' + i, g => shrub(g, 0, 0, 0, 1, 1, 1, .2 + i * .3)); pools['shrub' + i].leafy = 1; }
   const I = (t, o) => g => item(g, { t, x: 0, z: 0, a: 0, ...o }); proto('lampM', I('lampM')); proto('lampS', I('lampS')); proto('pole', I('pole')); for (let i = 0; i < 4; i++) proto('thela' + i, I('thela', { k: .13 + i * .21 }));
   for (const c of [2, 3]) for (let k = 0; k < 6; k++) proto('median' + c + k, I('median', { c, k, l: 16 }));
-  for (const t of new Set(CAR_KINDS)) proto('car_' + t, g => { const G = vehGeo(t, 1), dark = rgb('#1c262d'); if (G.pa) g.geo(G.pa, M4(0, 0, 0), WHITE); if (G.gl) g.geo(G.gl, M4(0, 0, 0), dark); const own = (q, m) => { const n = g.p.length / 3; g.geo(q, m, WHITE); g.c.splice(n * 3, 1e9, ...q.attributes.color.array); }; own(G.de, M4(0, 0, 0)); G.wheels.forEach((w, i) => own(G.wg[i], M4(w[0], w[1], w[2]))); if (G.hd) g.geo(G.hd, M4(0, 0, 0), rgb('#fff6df')); if (G.tl) g.geo(G.tl, M4(0, 0, 0), rgb('#b01010')); });
+  for (const t of new Set(CAR_KINDS)) { pools['car_' + t] = new Pool(parkedGeo(t), cityMat); }
 }
 // Copy the records of every chunk in view into the pools
 const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere(), lastCull = { x: 1e9, z: 0, q: new THREE.Quaternion() };
