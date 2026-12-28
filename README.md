@@ -81,6 +81,7 @@ A game controller with the standard layout also works. Phones and tablets get to
 | `public/js/heroes.js` | Powers, guns, flying, the jet and the plane |
 | `public/js/missions.js`, `public/js/fun.js` | Story missions, drone attacks, races and goals |
 | `public/js/game.js` | Main loop, camera, map and menus |
+| `public/js/thor.js`, `public/js/homes.js`, `public/js/duel.js` | Thor and his powers, the heroes' homes, fights |
 | `public/js/audio.js` | Sound and radio |
 
 The game itself is plain JavaScript in `public/js/`. The scripts are loaded in order and share one scope, so a new top-level name must not repeat one in another file.
