@@ -8,6 +8,7 @@ export const GAME_SCRIPTS = [
   '/js/build.js',
   '/js/graphics.js',
   '/js/world.js',
+  '/js/detail.js',
   '/js/instances.js',
   '/js/cars.js',
   '/js/actors.js',
@@ -27,5 +28,7 @@ export const GAME_SCRIPTS = [
   '/js/isb.js',
   '/js/missions.js',
   '/js/fun.js',
+  '/js/far.js',
+  '/js/citymap.js',
   '/js/game.js',
 ] as const;
