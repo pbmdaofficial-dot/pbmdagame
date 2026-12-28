@@ -16,6 +16,16 @@ Ways to get there:
 
 The distance between the cities is much shorter than in real life. The sector layout follows OpenStreetMap, © OpenStreetMap contributors, but is squared up to a regular grid. Some road names, building looks and the edge of Rawalpindi are approximate, and the airline is invented.
 
+## Heroes, homes and fights
+
+Every character lives in their own part of Karachi, in a home of their own. They stay around it, patrol nearby streets and sometimes fly further out. Homes are marked on the city map.
+
+- Walk or fly up to a hero and press E to fight them, or open the list with I. On a phone, tap Pause, then Fight.
+- Thor is a hidden character. A code unlocks him on the Characters screen. He carries a hammer in the left hand and Stormbreaker in the right, and has nine powers. Press L to choose one, or keys 1 to 9, and U to use it.
+- Hits fill Thor's wrath bar. When it is full, ground slam becomes Skyfall. In flight, Shift is a storm dash.
+
+The homes and most of their places on the map are invented for the game. The code check runs in the browser, so it hides Thor from players but is not real security.
+
 ## Play it on your computer
 
 You need Node.js 22. In this folder run:
@@ -42,7 +52,8 @@ Every key can be changed in Settings, which is on the start page and in the paus
 | Q, Z | Start or stop flying, fly down |
 | J, B, U | Grab, ground slam, special power |
 | F, E | Get in or out of a car, talk and use doors |
-| G, L | Next gun, call a jet or car (Usman) |
+| G, L | Next gun, call a jet or car (Usman) or choose a power (Thor) |
+| I | Fight another character |
 | V, H, R, T | Car view, horn, radio, take passengers |
 | M, P or Esc | City map, pause |
 | C, O, N | Next character, pick a character, day or night |
