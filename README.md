@@ -83,6 +83,7 @@ A game controller with the standard layout also works. Phones and tablets get to
 | `public/js/game.js` | Main loop, camera, map and menus |
 | `public/js/thor.js`, `public/js/homes.js`, `public/js/duel.js` | Thor and his powers, the heroes' homes, fights |
 | `public/js/detail.js`, `public/js/far.js`, `public/js/citymap.js` | Small street and building detail and mosque protection, the far skyline, the city map with the characters' homes |
+| `public/js/campus.js` | The Pak British fronts, rooms, moving screens and the building guide |
 | `public/js/audio.js` | Sound and radio |
 
 The game itself is plain JavaScript in `public/js/`. The scripts are loaded in order and share one scope, so a new top-level name must not repeat one in another file.

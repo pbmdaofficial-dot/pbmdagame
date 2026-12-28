@@ -14,6 +14,7 @@ export const GAME_SCRIPTS = [
   '/js/actors.js',
   '/js/costumes.js',
   '/js/places.js',
+  '/js/campus.js',
   '/js/audio.js',
   '/js/life.js',
   '/js/icons.js',
