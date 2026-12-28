@@ -1,13 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Karachi: City of Lights</title>
-<meta name="claude:search" content="A 3D open-world driving and action game set in Karachi, played in the browser. Walk, drive cars, rickshaws and motorbikes, take fares, dodge police and play story missions around Pak British Institute at NIPA on Rashid Minhas Road. Has a searchable city map, day and night, radio and touch controls. Similar in style to open-world crime games such as GTA.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700;800&family=Lalezar&display=swap">
-<style>
+/* Fonts are served from this site, so the page never calls Google. */
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/fonts/archivo-narrow-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo Narrow';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/fonts/archivo-narrow-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lalezar-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lalezar-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/lalezar-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root{color-scheme:dark;--ink:#fff8e8;--dark:#0e141d;--glass:linear-gradient(160deg,#ffffff1f,#ffffff08 42%,#0000 70%),#10161fb3;--rim:#ffffff3b;--ease:cubic-bezier(.2,.8,.3,1);--gold:#ffc933;--red:#c8102e;--teal:#127475;--paper:#f6ecd6;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;background:#000;overflow:hidden}body{position:fixed;left:0;top:0;transform-origin:0 0;margin:0;overflow:hidden;background:var(--dark);color:var(--ink);font:500 17px/1.4 "Archivo Narrow","Arial Narrow",Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
@@ -133,31 +165,4 @@ button.ghost{background:linear-gradient(180deg,#ffffff1f,#ffffff0f);box-shadow:i
 .sl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff1c;font-size:17px}.sl small{display:block;font-size:14px;opacity:.75}.sl .seg{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.sl label{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:12px;align-items:center;min-height:40px}.sl output{text-align:right;font-variant-numeric:tabular-nums}.n720 .sl{grid-template-columns:minmax(0,1fr);gap:4px}
 .kb{display:grid;gap:5px;margin-bottom:8px}.kb>div{display:flex;gap:5px}.kb i{flex:var(--w) 1 0;font-style:normal;background:linear-gradient(180deg,#ffffff24,#ffffff0d);border:1px solid #ffffff33;border-bottom-width:3px;border-radius:7px;padding:5px 7px;min-height:52px;min-width:0;line-height:1.15}.kb b{display:block;font-size:16px}.kb span{font-size:13px;opacity:.85}.kb .mv{background:linear-gradient(180deg,#ffc93366,#ffc93326);border-color:#ffc93399}.kb2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;margin-bottom:10px}.kb2 .arr>div{justify-content:center}.kb2 .arr i{max-width:92px}.kb2 ul{list-style:none;margin:0;padding:0;font-size:16px}.kb2 li{padding:3px 0}.kb2 li b{display:inline-block;min-width:132px;color:var(--gold)}.n720 .kb2{grid-template-columns:minmax(0,1fr)}.crd{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px;font-size:15px}#setB a{color:var(--gold)}#setB p{font-size:16px;max-width:62ch}
 #fps{position:absolute;left:50%;top:var(--t);translate:-50%;font:700 14px/1.4 "Archivo Narrow",Arial;padding:1px 8px;background:#000a;border-radius:0 0 6px 6px;color:#9effa8}#fps[hidden]{display:none}#touch button{opacity:var(--bo,1);scale:var(--bz,1)}
-</style>
-</head>
-<body class="intro">
-<canvas id="view" tabindex="0" aria-label="3D view of Karachi"></canvas>
-<div id="hud" class="off">
-  <canvas id="mini" width="400" height="400" aria-label="Mini map, opens the full map"></canvas>
-  <div id="bar"><button id="bMenu" aria-label="Pause and menu"></button><button id="bMap" aria-label="City map"></button><button id="bSun" aria-label="Switch day and night"></button></div>
-  <div id="who" class="glass"><div id="nm"></div><div id="bars"><div id="hpw" aria-label="Health"><div id="hp"></div></div><div id="enw" aria-label="Power"><div id="en"></div></div></div></div>
-  <div id="info" class="glass"><div id="where"><div id="road"></div><div id="area"></div></div><div id="top"><span id="sky"></span><div id="time"></div><div id="cash"></div><div id="gun"></div><div id="stars"></div></div></div>
-  <div id="speedo" class="glass"><span id="speed"></span> <u>km/h</u><div id="vname"></div><div id="vhpw"><div id="vhp"></div></div><div id="nos" aria-label="Nitro"><i></i></div></div>
-  <div id="obj"></div><div id="timer"></div><div id="hint"></div><div id="prompt"></div><div id="toast" role="status"></div><div id="combo"></div><div id="aim"><i></i></div><div id="bar2"></div><div id="boss"><div><i></i></div><b>Giant drone</b></div>
-</div>
-<div id="touch"><div id="pad"><i></i></div><button id="bL" aria-label="Steer left"></button><button id="bR" aria-label="Steer right"></button><button id="bGas"></button><button id="bBrk"></button><button id="bNos"></button><button id="bHand"></button><button id="bHorn"></button><button id="bCam"></button><button id="bHit"></button><button id="bJump"></button><button id="bDown"></button><button id="bFly"></button><button id="bGrab"></button><button id="bSlam"></button><button id="bSp"></button><button id="bGun"></button><button id="bCall"></button><button id="bF"></button><button id="bE"></button></div>
-<div id="rush"></div><div id="hurt"></div><div id="talk"></div><div id="big"></div><div id="shade"></div>
-<section id="brief" class="pane" role="dialog" aria-label="Mission"></section>
-<section id="menu" class="pane" role="dialog" aria-label="Menu"><h2>Paused</h2><p id="stat"></p><div class="two"><div><div id="goals"></div><h3>Story missions</h3><ul id="mis"></ul></div>
-  <div class="set"><button data-x>Resume</button><button id="setO">Settings</button><button id="quit" class="ghost">Quit mission</button><button id="swap" class="ghost">Change character</button><button id="callB" class="ghost">Call a jet or car</button><button id="fareB" class="ghost">Take passengers</button><button id="gunB" class="ghost">Gun</button><button id="fix" class="ghost">Rebuild broken buildings</button><button id="rad" class="ghost">Radio: Pak British FM 97</button><button id="wet" class="ghost">Weather</button><button id="holdT" class="ghost">Clock</button><label for="tm">Time of day<input id="tm" type="range" min="0" max="23.9" step=".1"></label><button id="reset" class="ghost">Clear progress</button></div></div></section>
-<section id="setS" class="pane" role="dialog" aria-label="Settings"><h2>Settings <button id="setX" class="ghost">Done</button></h2><div id="setT" role="tablist"></div><div id="setB"></div></section>
-<section id="mapS" class="pane" role="dialog" aria-label="Map of Karachi"><div style="position:relative;min-height:0"><canvas id="map"></canvas><div id="mz"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div></div><div id="side"><div class="row"><button data-x>Back to game</button></div><input id="q" type="search" placeholder="Search both cities" aria-label="Search places"><select id="kind" aria-label="List"><option value="area">Areas</option><option value="road">Roads</option><option value="spot">Chowrangis and landmarks</option></select><div id="dir"></div><div id="sel"></div><button id="go" hidden>Go there</button></div></section>
-<section id="team" class="pane" role="dialog" aria-label="Characters"><h2>Characters <button data-x class="ghost">Close</button></h2><div id="teamL"></div></section><section id="call" class="pane" role="dialog" aria-label="Call a vehicle"><h2>Call a jet or car <button data-x class="ghost">Close</button></h2><div id="callL"></div></section>
-<div id="flash"></div>
-<div id="title"><h1>Karachi</h1><h2>City of Lights · روشنیوں کا شہر</h2><p>Fly over Gulshan as Mohammad Usman Ali, with the whole Pak British team in the sky beside you.</p><div class="row"><button id="start">Play</button><button id="pick">Characters</button><button id="setO2">Settings</button></div><div class="seg" aria-label="Screen"><button data-view="auto">Auto</button><button data-view="tall">Portrait</button><button data-view="wide">Landscape</button></div><div id="load"><i></i><div id="loadT">Loading Karachi</div></div><small>An original fan-made game. Costumes are our own designs, not official ones. Car models by artists on Sketchfab, see Credits in Settings. Building looks, map positions, people and events are fictional or approximate. Some roads were checked against OpenStreetMap, © OpenStreetMap contributors.</small></div>
-<div id="fade"></div>
-<script src="js/three.min.js"></script><script src="js/data.js"></script><script src="js/isbdata.js"></script><script src="js/photo.js"></script>
-<script src="js/build.js"></script><script src="js/graphics.js"></script><script src="js/world.js"></script><script src="js/instances.js"></script><script src="js/cars.js"></script><script src="js/actors.js"></script><script src="js/costumes.js"></script><script src="js/places.js"></script><script src="js/audio.js"></script><script src="js/life.js"></script>
-<script src="js/icons.js"></script><script src="js/controls.js"></script><script src="js/desk.js"></script><script src="js/settings.js"></script><script src="js/heroes.js"></script><script src="js/models.js"></script><script src="js/isb.js"></script><script src="js/missions.js"></script><script src="js/fun.js"></script><script src="js/game.js"></script>
-</body>
-</html>
+.missing{padding:40px}.missing a{color:var(--gold)}

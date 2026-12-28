@@ -18,13 +18,14 @@ The distance between the cities is much shorter than in real life. The sector la
 
 ## Play it on your computer
 
-There is nothing to install or build. Start any small web server in this folder:
+You need Node.js 22. In this folder run:
 
 ```
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000 in Chrome, Edge, Firefox or Safari. The game needs WebGL 2.
+Then open http://localhost:3000 in Chrome, Edge, Firefox or Safari. The game needs WebGL 2.
 
 ## Controls on a computer
 
@@ -53,24 +54,34 @@ A game controller with the standard layout also works. Phones and tablets get to
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Page, styles and HUD |
-| `js/data.js` | Areas, roads and places |
-| `js/isbdata.js`, `js/isb.js` | Islamabad's sectors and roads, landmarks, hills, airports and planes |
-| `js/build.js`, `js/world.js`, `js/places.js`, `js/instances.js` | Buildings, streets, landmarks and drawing many objects at once |
-| `js/graphics.js` | Lighting, reflections and color grading |
-| `js/photo.js`, `tex/` | Photo textures for roads, paving, walls, grass, bark and leaves |
-| `js/models.js`, `js/cars/` | Loads the packed car models, each with three levels of detail |
-| `js/settings.js` | Settings screen and credits |
-| `js/cars.js`, `js/actors.js`, `js/costumes.js`, `js/life.js` | Vehicles, people and street life |
-| `js/controls.js`, `js/desk.js`, `js/icons.js` | Touch, keyboard, mouse and controller input |
-| `js/heroes.js` | Powers, guns, flying, the jet and the plane |
-| `js/missions.js`, `js/fun.js` | Story missions, drone attacks, races and goals |
-| `js/game.js` | Main loop, camera, map and menus |
-| `js/audio.js` | Sound and radio |
+| `app/` | The Next.js page, styles and site details |
+| `components/game-shell.tsx` | The HUD, menus and start page the game draws into |
+| `components/game-loader.tsx`, `lib/game-scripts.ts` | Start the game files in the right order |
+| `proxy.ts`, `next.config.ts` | Security policy, security headers and caching |
+| `public/js/data.js` | Areas, roads and places |
+| `public/js/isbdata.js`, `public/js/isb.js` | Islamabad's sectors and roads, landmarks, hills, airports and planes |
+| `public/js/build.js`, `public/js/world.js`, `public/js/places.js`, `public/js/instances.js` | Buildings, streets, landmarks and drawing many objects at once |
+| `public/js/graphics.js` | Lighting, reflections and color grading |
+| `public/js/photo.js`, `public/tex/` | Photo textures for roads, paving, walls, grass, bark and leaves |
+| `public/js/models.js`, `public/js/cars/` | Loads the packed car models, each with three levels of detail |
+| `public/js/settings.js` | Settings screen and credits |
+| `public/js/cars.js`, `public/js/actors.js`, `public/js/costumes.js`, `public/js/life.js` | Vehicles, people and street life |
+| `public/js/controls.js`, `public/js/desk.js`, `public/js/icons.js` | Touch, keyboard, mouse and controller input |
+| `public/js/heroes.js` | Powers, guns, flying, the jet and the plane |
+| `public/js/missions.js`, `public/js/fun.js` | Story missions, drone attacks, races and goals |
+| `public/js/game.js` | Main loop, camera, map and menus |
+| `public/js/audio.js` | Sound and radio |
 
-The scripts are loaded in order and share one scope, so a new top-level name must not repeat one in another file.
+The game itself is plain JavaScript in `public/js/`. The scripts are loaded in order and share one scope, so a new top-level name must not repeat one in another file.
 
-`js/three.min.js` is [three.js](https://threejs.org) r160, under the MIT license.
+`public/js/three.min.js` is [three.js](https://threejs.org) r160, under the MIT license.
+
+## Security
+
+- Only files from this site can run. The Content-Security-Policy has a new nonce for every visit, so scripts that someone injects are blocked.
+- The site can't be shown inside another site's frame, is HTTPS only, and turns off the camera, microphone, location and payment.
+- Fonts are served from this site. The game contacts no other server, has no accounts and collects no data. Progress is saved only in the player's browser.
+- There are no secrets in this repository and the game needs no environment variables.
 
 ## Credits
 

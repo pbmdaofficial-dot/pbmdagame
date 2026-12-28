@@ -1,0 +1,28 @@
+// The game files in load order. They share one global scope, so the order matters.
+// js/models.js loads the car models in js/cars/ by itself.
+export const GAME_SCRIPTS = [
+  '/js/three.min.js',
+  '/js/data.js',
+  '/js/isbdata.js',
+  '/js/photo.js',
+  '/js/build.js',
+  '/js/graphics.js',
+  '/js/world.js',
+  '/js/instances.js',
+  '/js/cars.js',
+  '/js/actors.js',
+  '/js/costumes.js',
+  '/js/places.js',
+  '/js/audio.js',
+  '/js/life.js',
+  '/js/icons.js',
+  '/js/controls.js',
+  '/js/desk.js',
+  '/js/settings.js',
+  '/js/heroes.js',
+  '/js/models.js',
+  '/js/isb.js',
+  '/js/missions.js',
+  '/js/fun.js',
+  '/js/game.js',
+] as const;

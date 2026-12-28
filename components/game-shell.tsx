@@ -1,0 +1,28 @@
+// The page the game draws into. The scripts in public/js find these elements by id and own them from then on,
+// so this must stay a server component with no state: React must never render it a second time.
+export function GameShell() {
+  return (
+    <>
+      <canvas id="view" tabIndex={0} aria-label="3D view of Karachi"></canvas>
+      <div id="hud" className="off">
+        <canvas id="mini" width={400} height={400} aria-label="Mini map, opens the full map"></canvas>
+        <div id="bar"><button id="bMenu" aria-label="Pause and menu"></button><button id="bMap" aria-label="City map"></button><button id="bSun" aria-label="Switch day and night"></button></div>
+        <div id="who" className="glass"><div id="nm"></div><div id="bars"><div id="hpw" aria-label="Health"><div id="hp"></div></div><div id="enw" aria-label="Power"><div id="en"></div></div></div></div>
+        <div id="info" className="glass"><div id="where"><div id="road"></div><div id="area"></div></div><div id="top"><span id="sky"></span><div id="time"></div><div id="cash"></div><div id="gun"></div><div id="stars"></div></div></div>
+        <div id="speedo" className="glass"><span id="speed"></span> <u>km/h</u><div id="vname"></div><div id="vhpw"><div id="vhp"></div></div><div id="nos" aria-label="Nitro"><i></i></div></div>
+        <div id="obj"></div><div id="timer"></div><div id="hint"></div><div id="prompt"></div><div id="toast" role="status"></div><div id="combo"></div><div id="aim"><i></i></div><div id="bar2"></div><div id="boss"><div><i></i></div><b>Giant drone</b></div>
+      </div>
+      <div id="touch"><div id="pad"><i></i></div><button id="bL" aria-label="Steer left"></button><button id="bR" aria-label="Steer right"></button><button id="bGas"></button><button id="bBrk"></button><button id="bNos"></button><button id="bHand"></button><button id="bHorn"></button><button id="bCam"></button><button id="bHit"></button><button id="bJump"></button><button id="bDown"></button><button id="bFly"></button><button id="bGrab"></button><button id="bSlam"></button><button id="bSp"></button><button id="bGun"></button><button id="bCall"></button><button id="bF"></button><button id="bE"></button></div>
+      <div id="rush"></div><div id="hurt"></div><div id="talk"></div><div id="big"></div><div id="shade"></div>
+      <section id="brief" className="pane" role="dialog" aria-label="Mission"></section>
+      <section id="menu" className="pane" role="dialog" aria-label="Menu"><h2>Paused</h2><p id="stat"></p><div className="two"><div><div id="goals"></div><h3>Story missions</h3><ul id="mis"></ul></div>
+        <div className="set"><button data-x="">Resume</button><button id="setO">Settings</button><button id="quit" className="ghost">Quit mission</button><button id="swap" className="ghost">Change character</button><button id="callB" className="ghost">Call a jet or car</button><button id="fareB" className="ghost">Take passengers</button><button id="gunB" className="ghost">Gun</button><button id="fix" className="ghost">Rebuild broken buildings</button><button id="rad" className="ghost">Radio: Pak British FM 97</button><button id="wet" className="ghost">Weather</button><button id="holdT" className="ghost">Clock</button><label htmlFor="tm">Time of day<input id="tm" type="range" min="0" max="23.9" step=".1" /></label><button id="reset" className="ghost">Clear progress</button></div></div></section>
+      <section id="setS" className="pane" role="dialog" aria-label="Settings"><h2>Settings <button id="setX" className="ghost">Done</button></h2><div id="setT" role="tablist"></div><div id="setB"></div></section>
+      <section id="mapS" className="pane" role="dialog" aria-label="Map of Karachi"><div style={{ position: 'relative', minHeight: 0 }}><canvas id="map"></canvas><div id="mz"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div></div><div id="side"><div className="row"><button data-x="">Back to game</button></div><input id="q" type="search" placeholder="Search both cities" aria-label="Search places" /><select id="kind" aria-label="List"><option value="area">Areas</option><option value="road">Roads</option><option value="spot">Chowrangis and landmarks</option></select><div id="dir"></div><div id="sel"></div><button id="go" hidden>Go there</button></div></section>
+      <section id="team" className="pane" role="dialog" aria-label="Characters"><h2>Characters <button data-x="" className="ghost">Close</button></h2><div id="teamL"></div></section><section id="call" className="pane" role="dialog" aria-label="Call a vehicle"><h2>Call a jet or car <button data-x="" className="ghost">Close</button></h2><div id="callL"></div></section>
+      <div id="flash"></div>
+      <div id="title"><h1>Karachi</h1><h2>City of Lights · روشنیوں کا شہر</h2><p>Fly over Gulshan as Mohammad Usman Ali, with the whole Pak British team in the sky beside you.</p><div className="row"><button id="start">Play</button><button id="pick">Characters</button><button id="setO2">Settings</button></div><div className="seg" aria-label="Screen"><button data-view="auto">Auto</button><button data-view="tall">Portrait</button><button data-view="wide">Landscape</button></div><div id="load"><i></i><div id="loadT">Loading Karachi</div></div><small>An original fan-made game. Costumes are our own designs, not official ones. Car models by artists on Sketchfab, see Credits in Settings. Building looks, map positions, people and events are fictional or approximate. Some roads were checked against OpenStreetMap, © OpenStreetMap contributors.</small></div>
+      <div id="fade"></div>
+    </>
+  );
+}
