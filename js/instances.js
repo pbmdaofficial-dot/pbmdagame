@@ -11,7 +11,7 @@ function unitBox(quad) {
 function wallMaterial() { // the city material, reading its layers and repeats from the instance
   const m = cityMaterial(), base = m.onBeforeCompile; m.onBeforeCompile = s => { base(s); s.vertexShader = 'attribute float face;attribute vec4 iLay;attribute vec4 iRep;\n' + s.vertexShader.replace('vLay=layer;vT=uv;', `float f=face;vLay=f<.5?iLay.x:f<1.5?iLay.z:f<2.5?iLay.y:f<3.5?iLay.w:0.;
     vT=uv*(f<1.5?iRep.xz:f<2.5?iRep.yz:f<3.5?vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[2].xyz))/6.:vec2(1.));if(f>2.5&&f<3.5&&iRep.w>.5)vColor=vec3(1.);`)
-    .replace('vW=(modelMatrix*vec4(position,1.)).xyz;', 'vW=instanceMatrix[3].xyz;'); }; m.customProgramCacheKey = () => 'wall'; return m;
+    .replace('vW=(modelMatrix*vec4(position,1.)).xyz;vH=vW.y;', 'vW=instanceMatrix[3].xyz;vH=(instanceMatrix*vec4(position,1.)).y;'); }; m.customProgramCacheKey = () => 'wall'; return m;
 }
 // shadows of leaves are cut out like the leaves themselves
 let _ld = null; function leafDepth() { if (_ld) return _ld; _ld = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); _ld.onBeforeCompile = s => { s.uniforms.uAtlas = U.atlas; s.vertexShader = 'attribute float layer;varying float vLay;varying vec2 vT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLay=layer;vT=uv;'); s.fragmentShader = 'precision highp sampler2DArray;uniform sampler2DArray uAtlas;varying float vLay;varying vec2 vT;\n' + s.fragmentShader.replace('#include <map_fragment>', 'if(vLay>29.5&&vLay<31.5&&texture(uAtlas,vec3(vT,floor(vLay+.5))).a<.4)discard;'); }; return _ld; }
@@ -51,7 +51,7 @@ function buildPools() {
   instMat = wallMaterial(); pools.wall = new Pool(unitBox(), instMat, true); pools.sheet = new Pool(unitBox(true), instMat, true);
   const proto = (key, f) => { const g = new GB(); f(g); pools[key] = new Pool(g.mesh(null).geometry, cityMat); };
   proto('drum', g => g.cyl(0, 0, 0, 1, .82, 1, WHITE, 9)); proto('ball', g => g.ball(0, 0, 0, 1, 1, WHITE));
-  [.1, .22, .36, .5, .7, .92].forEach((k, i) => proto('tree' + i, g => tree(g, 0, 0, k, 1))); for (let i = 0; i < 6; i++) pools['tree' + i].leafy = 1; for (let i = 0; i < 3; i++) { proto('shrub' + i, g => shrub(g, 0, 0, 0, 1, 1, 1, .2 + i * .3)); pools['shrub' + i].leafy = 1; }
+  [.1, .22, .36, .5, .7, .92].forEach((k, i) => proto('tree' + i, g => tree(g, 0, 0, k, 1))); for (let i = 0; i < 6; i++) pools['tree' + i].leafy = 1; for (let i = 0; i < 3; i++) { proto('shrub' + i, g => shrub(g, 0, 0, 0, 1, 1, 1, .2 + i * .3)); pools['shrub' + i].leafy = 1; } for (let i = 0; i < 2; i++) proto('tuft' + i, g => tuft(g, i));
   const I = (t, o) => g => item(g, { t, x: 0, z: 0, a: 0, ...o }); proto('lampM', I('lampM')); proto('lampS', I('lampS')); proto('pole', I('pole')); for (let i = 0; i < 4; i++) proto('thela' + i, I('thela', { k: .13 + i * .21 }));
   for (const c of [2, 3]) for (let k = 0; k < 6; k++) proto('median' + c + k, I('median', { c, k, l: 16 }));
   for (const t of new Set(CAR_KINDS)) { pools['car_' + t] = new Pool(parkedGeo(t), cityMat); }
