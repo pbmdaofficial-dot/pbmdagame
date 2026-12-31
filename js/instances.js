@@ -1,7 +1,7 @@
 // Procedural instancing. Repeated things are stored as small records (matrix, colour, wall layers)
 // and drawn with one call per kind. Every city wall is the same unit box, dressed by the shader.
 // Tier 0 is drawn to the horizon, tier 1 to middle distance, tier 2 close up, tier 3 (shrubs) only nearby.
-const REACH = TOUCH ? [1e9, 430, 210, 60] : [1e9, 560, 300, 160], pools = {}; let instMat, instDirty = true;
+const REACH = DEV.lv < 1 ? [1e9, 260, 110, 35] : DEV.lv < 2 ? [1e9, 340, 160, 45] : TOUCH ? [1e9, 430, 210, 60] : [1e9, 560, 300, 160], pools = {}; let instMat, instDirty = true;
 const FACE = { 0: 2, 1: 2, 2: 3, 3: 4, 4: 0, 5: 1 }; // BoxGeometry side order: +x -x +y -y +z -z
 function unitBox(quad) {
   const g = quad ? new THREE.PlaneGeometry(1, 1).translate(0, .5, 0) : new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), n = g.attributes.position.count, f = new Float32Array(n), c = new Float32Array(n * 3).fill(1);
@@ -58,10 +58,11 @@ function buildPools() {
 }
 // Copy the records of every chunk in view into the pools
 const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere(), lastCull = { x: 1e9, z: 0, q: new THREE.Quaternion() };
+const casts = (h, d) => { if (!sun.castShadow || d > 175) return false; const D = sun.userData.dir, t = sun.target.position, x = h.x - t.x, z = h.z - t.z, l = Math.hypot(D.x, D.z) || 1, a = Math.abs((x * D.z - z * D.x) / l), b = (x * D.x + z * D.z) / l; return a < SHR + 64 && b > -SHR / Math.max(.25, D.y) - 64 && b < SHR + 64 + 40 * l / Math.max(.25, D.y); };
 function cullInstances(force) {
   const c = camera.position; if (!force && !instDirty && Math.hypot(c.x - lastCull.x, c.z - lastCull.z) < (P.fly || P.jet ? 16 : 5) && camera.quaternion.angleTo(lastCull.q) < .05) return; if (!force && (P.fly || P.jet) && (cullInstances.f = (cullInstances.f || 0) + 1) % 3 && Math.hypot(c.x - lastCull.x, c.z - lastCull.z) < 30 && camera.quaternion.angleTo(lastCull.q) < .12) return; instDirty = false; lastCull.x = c.x; lastCull.z = c.z; lastCull.q.copy(camera.quaternion);
   camera.updateMatrixWorld(); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const use = {}; let total = 0;
-  for (const h of chunks.values()) { const d = Math.hypot(h.x - c.x, h.z - c.z), near = d < 175; _sp.center.set(h.x, 20, h.z); _sp.radius = 112 + d * .06; if (!near && !_fr.intersectsSphere(_sp)) continue; for (const lists of [h.packs, h.cars]) for (const p of lists) { if (d > REACH[p.tier] + 70) continue; const u = use[p.key] || (use[p.key] = [[], [], 0, 0]), k = near ? 0 : 1; u[k].push(p); u[2 + k] += p.n; total += p.n; } }
+  for (const h of chunks.values()) { const d = Math.hypot(h.x - c.x, h.z - c.z), near = casts(h, d); _sp.center.set(h.x, 20, h.z); _sp.radius = 112 + d * .06; if (!near && !_fr.intersectsSphere(_sp)) continue; for (const lists of [h.packs, h.cars]) for (const p of lists) { if (d > REACH[p.tier] + 70) continue; const u = use[p.key] || (use[p.key] = [[], [], 0, 0]), k = near ? 0 : 1; u[k].push(p); u[2 + k] += p.n; total += p.n; } }
   for (const key in pools) for (const k of [0, 1]) { const u = use[key], n = u ? u[2 + k] : 0, P = pools[key]; if (!n) { if (P.m[k]) P.m[k].count = 0; continue; } const m = P.need(k, n), D = m.userData; let i = 0; for (const p of u[k]) { m.instanceMatrix.array.set(p.m, i * 16); m.instanceColor.array.set(p.c, i * 3); if (P.walls) { D.lay.array.set(p.l, i * 4); D.rep.array.set(p.r, i * 4); } i += p.n; } m.count = n; for (const [a, s] of [[m.instanceMatrix, 16], [m.instanceColor, 3], ...(P.walls ? [[D.lay, 4], [D.rep, 4]] : [])]) { a.clearUpdateRanges?.(); a.addUpdateRange?.(0, n * s); a.needsUpdate = true; } }
   cullInstances.total = total;
 }
