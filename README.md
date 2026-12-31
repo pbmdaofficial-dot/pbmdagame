@@ -13,6 +13,7 @@ Ways to get there:
 - Take a passenger flight from the airport doors, or pick a place on the map and press Go (Rs 1,500).
 - Order any car or aircraft from Settings, the pause menu or the Call button: three fighter jets, two helicopters, a cargo plane, a passenger plane, a jumbo, a private jet and a small propeller plane.
 - Haziq is Mr Fantastic: long punches, a long-arm grab, giant fists and a whirl.
+- Ramzan Pak British is Spider-Man: he never stops leaping, swings on webs between buildings, runs up walls and pulls targets in with webs.
 - Press "Download to play offline" on the start screen to keep the whole game on the device.
 - Drive on the motorway.
 
@@ -83,6 +84,7 @@ A game controller with the standard layout also works. Phones and tablets get to
 | `public/js/heroes.js` | Powers, guns, flying and calling cars |
 | `public/js/air.js` | All aircraft: models, flying, helicopters, and the order list |
 | `public/js/stretch.js` | Haziq's stretching arms |
+| `public/js/web.js` | Ramzan's leaps, web swinging, wall climbing and web shots |
 | `public/js/device.js` | Picks a picture level for each device, remembers it, recovers from graphics crashes |
 | `public/js/offline.js`, `public/sw.js`, `app/manifest.ts` | The offline download, the saved copy and the app icon |
 | `public/js/missions.js`, `public/js/fun.js` | Story missions, drone attacks, races and goals |

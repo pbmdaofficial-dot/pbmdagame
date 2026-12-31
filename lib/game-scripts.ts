@@ -25,6 +25,7 @@ export const GAME_SCRIPTS = [
   '/js/heroes.js',
   '/js/thor.js',
   '/js/stretch.js',
+  '/js/web.js',
   '/js/homes.js',
   '/js/duel.js',
   '/js/models.js',
