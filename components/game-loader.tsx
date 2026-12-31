@@ -16,7 +16,7 @@ export function GameLoader() {
     window.__gameLoading = true;
     for (const src of GAME_SCRIPTS) {
       const script = document.createElement('script');
-      script.src = src;
+      script.src = `${src}?v=${process.env.NEXT_PUBLIC_BUILD}`; // the same address the offline copy uses
       script.async = false;
       script.onerror = () => {
         const status = document.getElementById('loadT');

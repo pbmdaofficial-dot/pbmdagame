@@ -1,7 +1,7 @@
 // Photo textures (CC0, Poly Haven and ambientCG): asphalt, paving, grass, ground, plaster, worn wall, brick and bark.
 // They are evened out to a middle grey, so a shader can multiply them over any paint colour.
-const PHOTO = ['asphalt', 'paving', 'grass', 'ground', 'plaster', 'worn', 'brick', 'bark'], PHOTO_IMG = {}, PH = { value: null };
-const photosReady = Promise.race([Promise.all([...PHOTO.map(n => n + '.jpg'), 'leaf.jpg', 'leafmask.png'].map(f => new Promise(done => { const i = new Image(); i.onload = () => { PHOTO_IMG[f.split('.')[0]] = i; done(); }; i.onerror = done; i.src = 'tex/' + f; }))), new Promise(r => setTimeout(r, 12000))]);
+const PHOTO = ['asphalt', 'paving', 'grass', 'ground', 'plaster', 'worn', 'brick', 'bark'], PHOTO_FILES = [...PHOTO.map(n => n + '.jpg'), 'leaf.jpg', 'leafmask.png'], PHOTO_IMG = {}, PH = { value: null };
+const photosReady = Promise.race([Promise.all(PHOTO_FILES.map(f => new Promise(done => { const i = new Image(); i.onload = () => { PHOTO_IMG[f.split('.')[0]] = i; done(); }; i.onerror = done; i.src = window.__TEX?.[f] || 'tex/' + f + VQ; }))), new Promise(r => setTimeout(r, 12000))]);
 function photoArray(aniso) {
   const S = LITE ? 256 : TOUCH || !PBR ? 512 : 1024, d = new Uint8Array(S * S * 4 * PHOTO.length).fill(128), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true });
   PHOTO.forEach((n, k) => { const i = PHOTO_IMG[n]; if (!i) return; g.drawImage(i, 0, 0, S, S); d.set(g.getImageData(0, 0, S, S).data, k * S * S * 4); });

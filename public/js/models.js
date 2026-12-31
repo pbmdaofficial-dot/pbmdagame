@@ -18,7 +18,7 @@ async function CARM(name, head, b64) {
   modelDone();
 }
 function modelDone() { if (--modelsLeft <= 0) modelsDone(); }
-function loadModels() { for (const f of MODEL_FILES) { const s = document.createElement('script'); s.src = 'js/cars/' + f + '.js'; s.async = true; s.onerror = modelDone; document.head.append(s); } }
+function loadModels() { for (const f of MODEL_FILES) { const s = document.createElement('script'); const own = document.getElementById('car-' + f); if (own) s.textContent = own.textContent; else { s.src = 'js/cars/' + f + '.js' + VQ; s.async = true; } s.onerror = modelDone; document.head.append(s); } }
 // the wheel on the right is the left one otherSide round
 const otherSide = g => { const q = g.clone(), p = q.attributes.position = g.attributes.position.clone(), n = q.attributes.normal = g.attributes.normal.clone(); for (const a of [p, n]) for (let i = 0; i < a.count; i++) { a.setX(i, -a.getX(i)); a.setZ(i, -a.getZ(i)); } return q; };
 function modelGeo(M, lod) { const l = M.lods[lod]; if (l.geo) return l.geo; const w = M.wh.map(q => [q[0], q[1], q[2], q[4]]), r = l.w && otherSide(l.w); return l.geo = { pa: l.pa, gl: l.gl, de: l.de, hd: l.hd, tl: l.tl, ln: l.ln || null, art: null, wheels: w, wg: w.map(q => q[0] > 0 ? l.w : r) }; }

@@ -12,6 +12,9 @@ const DEV = { lv: 2, gpu: '', key: 'khi-dev', crashed: 0, busy: 0 };
   if (s.run && Date.now() - s.run < 2 * 864e5) { lv = Math.max(0, s.lv - 1); s.bad = { lv: s.lv, at: Date.now() }; DEV.crashed = 1; }
   if (window.__lv != null) lv = window.__lv; DEV.lv = lv; DEV.s = { v: 1, gpu: g, lv, run: 0, bad: s.bad || null, good: 0, lost: s.lost || [] };
 }
+/* game files carry the build number in their address, so a saved offline copy never mixes two versions */
+const VQ = document.documentElement.dataset.build ? '?v=' + document.documentElement.dataset.build : '';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__inst = e; }); addEventListener('appinstalled', () => { window.__inst = null; });
 const saveDev = () => { try { localStorage.setItem(DEV.key, JSON.stringify(DEV.s)); } catch { } }; saveDev();
 const setLevel = lv => { DEV.lv = lv; if (DEV.s.lv !== lv) { DEV.s.lv = lv; saveDev(); } };
 /* a mark that stands only while someone is playing: if it is still there at the next start, the game was killed */

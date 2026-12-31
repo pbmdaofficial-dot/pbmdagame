@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/' },
   openGraph: { title, description, type: 'website', url: '/' },
+  icons: { icon: '/icon.svg', apple: '/icons/apple-180.png' },
+  appleWebApp: { capable: true, title: 'Karachi', statusBarStyle: 'black-translucent' },
   referrer: 'strict-origin-when-cross-origin',
 };
 
@@ -24,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-build={process.env.NEXT_PUBLIC_BUILD}>
       <body className="intro">{children}</body>
     </html>
   );

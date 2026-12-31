@@ -11,7 +11,9 @@ A second city lies north-east of Karachi, with 82 sectors from A to I, their mar
 Ways to get there:
 
 - Take a passenger flight from the airport doors, or pick a place on the map and press Go (Rs 1,500).
-- Fly the passenger plane yourself, call a jet, or fly as a superhero.
+- Order any car or aircraft from Settings, the pause menu or the Call button: three fighter jets, two helicopters, a cargo plane, a passenger plane, a jumbo, a private jet and a small propeller plane.
+- Haziq is Mr Fantastic: long punches, a long-arm grab, giant fists and a whirl.
+- Press "Download to play offline" on the start screen to keep the whole game on the device.
 - Drive on the motorway.
 
 The distance between the cities is much shorter than in real life. The sector layout follows OpenStreetMap, © OpenStreetMap contributors, but is squared up to a regular grid. Some road names, building looks and the edge of Rawalpindi are approximate, and the airline is invented.
@@ -52,7 +54,7 @@ Every key can be changed in Settings, which is on the start page and in the paus
 | Q, Z | Start or stop flying, fly down |
 | J, B, U | Grab, ground slam, special power |
 | F, E | Get in or out of a car, talk and use doors |
-| G, L | Next gun, call a jet or car (Usman) or choose a power (Thor) |
+| G, L | Next gun, order a car or aircraft, or choose a power (Thor) |
 | I | Fight another character |
 | V, H, R, T | Car view, horn, radio, take passengers |
 | M, P or Esc | City map, pause |
@@ -78,7 +80,11 @@ A game controller with the standard layout also works. Phones and tablets get to
 | `public/js/settings.js` | Settings screen and credits |
 | `public/js/cars.js`, `public/js/actors.js`, `public/js/costumes.js`, `public/js/life.js` | Vehicles, people and street life |
 | `public/js/controls.js`, `public/js/desk.js`, `public/js/icons.js` | Touch, keyboard, mouse and controller input |
-| `public/js/heroes.js` | Powers, guns, flying, the jet and the plane |
+| `public/js/heroes.js` | Powers, guns, flying and calling cars |
+| `public/js/air.js` | All aircraft: models, flying, helicopters, and the order list |
+| `public/js/stretch.js` | Haziq's stretching arms |
+| `public/js/device.js` | Picks a picture level for each device, remembers it, recovers from graphics crashes |
+| `public/js/offline.js`, `public/sw.js`, `app/manifest.ts` | The offline download, the saved copy and the app icon |
 | `public/js/missions.js`, `public/js/fun.js` | Story missions, drone attacks, races and goals |
 | `public/js/game.js` | Main loop, camera, map and menus |
 | `public/js/thor.js`, `public/js/homes.js`, `public/js/duel.js` | Thor and his powers, the heroes' homes, fights |

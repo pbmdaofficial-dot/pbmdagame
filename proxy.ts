@@ -14,6 +14,7 @@ function contentSecurityPolicy(nonce: string) {
     "font-src 'self'",
     "connect-src 'self'",
     "manifest-src 'self'",
+    "worker-src 'self'", // sw.js, the offline copy of the game
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
@@ -34,5 +35,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|js/|tex/|fonts/|icon.svg).*)'],
+  matcher: ['/((?!_next/static|js/|tex/|fonts/|icons/|icon.svg|manifest.webmanifest|sw.js).*)'],
 };

@@ -34,5 +34,6 @@ export const GAME_SCRIPTS = [
   '/js/fun.js',
   '/js/far.js',
   '/js/citymap.js',
+  '/js/offline.js',
   '/js/game.js',
 ] as const;

@@ -31,8 +31,12 @@ const securityHeaders = [
   },
 ];
 
+// Names this version for the offline copy. Set once, because the build reads this file in several processes.
+const build = (process.env.NEXT_PUBLIC_BUILD ||= Date.now().toString(36));
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_BUILD: build },
   images: { unoptimized: true }, // no image resizing, so its public endpoint stays off
   reactStrictMode: true,
   async headers() {
