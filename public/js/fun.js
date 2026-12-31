@@ -81,6 +81,6 @@ function tickFun(dt) {
   if (G.inside) { if (ACT) endAct(); return; } if (ACT && (M || fare || dead)) endAct(); tickLamps(dt); tickOrbs(dt);
   if (CMB.t > 0) { CMB.t -= dt; if (CMB.t <= 0) { CMB.n = 0; $('combo').className = ''; } }
   if (P.fly && P.sp > me().spd * .85) { skyT += dt; if (skyT > 1) { skyT = 0; count('fast', 1); } } if (P.car?.drift) { tickFun.d = (tickFun.d || 0) + dt; } else if (tickFun.d) { const t = tickFun.d; tickFun.d = 0; if (t > .7) { score('Drift', Math.min(60, Math.round(t * 10))); count('drift', t); } } if (NOS.miss !== tickFun.m) { if (NOS.miss > (tickFun.m || 0)) { score('Near miss', 10); count('skim'); } tickFun.m = NOS.miss; }
-  if (AU.ctx) AU.set(AU.wind.G.gain, P.fly ? clamp(P.sp / 70, 0, 1) * .2 : P.jet ? .12 : P.car ? clamp(Math.abs(P.car.f || 0) / 60, 0, .5) * .16 : 0);
+  if (AU.ctx) AU.set(AU.wind.G.gain, P.fly ? clamp(P.sp / 70, 0, 1) * .2 : P.jet ? airSound() : P.car ? clamp(Math.abs(P.car.f || 0) / 60, 0, .5) * .16 : 0);
   if (ACT) { if (ACT.k === 'drones') tickDrones(dt); else if (ACT.k === 'race') tickRace(dt); else if (ACT.k === 'duel') tickDuel(dt); else tickCrime(dt); } else if (!busy() && !G.stars && !nearSite(P.x, P.z, 90)) { actT -= dt; if (actT < 0) { actT = 60; startAct(powered() && Math.random() < .55 ? 'drones' : 'crime', 1); } }
 }

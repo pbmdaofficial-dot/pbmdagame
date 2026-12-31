@@ -40,7 +40,7 @@ class GB {
       v.fromBufferAttribute(p, i).applyMatrix4(m); const x = v.x, y = v.y, z = v.z; v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize();
       this.v(x, y, z, v.x, v.y, v.z, u ? u.getX(i) : 0, u ? u.getY(i) : 0, typeof col === 'function' ? col(x, y, z) : col, l);
     }
-    if (ix) for (let i = 0; i < ix.count; i++) this.i.push(base + ix.getX(i)); else for (let i = 0; i < p.count; i++) this.i.push(base + i);
+    if (ix) for (let i = 0; i < ix.count; i++) this.i.push(base + ix.getX(i)); else { const f = g.type === 'ExtrudeGeometry' && m.determinant() < 0; for (let i = 0; i < p.count; i += 3) this.i.push(base + i, base + i + (f ? 2 : 1), base + i + (f ? 1 : 2)); } // a mirrored wing keeps its outside outside
   }
   cyl(x, y, z, r0, r1, h, col, seg = 8, l = 0) { this.geo(cylGeo(seg, r1 / r0), M4(x, y + h / 2, z, r0, h, r0), col, l); }
   ball(x, y, z, r, ry, col, l = 0) { this.geo(BALL, M4(x, y, z, r, ry, r), col, l); }
