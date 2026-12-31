@@ -4,6 +4,7 @@ export const GAME_SCRIPTS = [
   '/js/three.min.js',
   '/js/data.js',
   '/js/isbdata.js',
+  '/js/device.js',
   '/js/photo.js',
   '/js/build.js',
   '/js/graphics.js',

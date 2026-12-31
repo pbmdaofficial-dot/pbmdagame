@@ -1,7 +1,7 @@
 /* The far city. Past the detailed streets every house is a plain box with painted-on windows, so the skyline runs on for
    kilometres. Boxes come in squares of 4 x 4 street blocks; those standing where real houses are loaded are folded away. */
 const FAR = { on: 1, tiles: new Map(), mat: null, t: 0, U: { uC: { value: new THREE.Vector3() }, uFn: U.night } }, FT = 4;
-const farRange = () => (TOUCH ? thrift ? 1300 : 1800 : quality ? 3300 : 2500);
+const farRange = () => thrift > 1 ? 900 : thrift ? 1300 : TOUCH ? 1800 : quality ? 3300 : 2500;
 function farMaterial() { const m = new THREE.MeshLambertMaterial({ vertexColors: true });
   m.onBeforeCompile = s => { Object.assign(s.uniforms, FAR.U); s.vertexShader = 'attribute vec2 cell;uniform vec3 uC;varying vec3 vF;varying vec3 vFn;varying float vFk;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvF=position;vFn=normal;vFk=hF(cell+floor(position.xz*.02));{vec2 q=floor(cell)-uC.xy;if(dot(q,q)<=uC.z)transformed=vec3(0.,-9000.,0.);}').replace('void main() {', 'float hF(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\nvoid main() {');
     s.fragmentShader = 'uniform float uFn;varying vec3 vF;varying vec3 vFn;varying float vFk;\n' + HH + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
@@ -16,7 +16,7 @@ function farTile(ti, tj) {
     if (wild || nearSea(cx, cz, 170)) continue; const near = (x, z, m) => { const q = nearRoad(x, z); return q && q.d < q.r.w / 2 + (q.r.c === 3 ? 12 : 6) + m; };
     for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { const bu = i * CH + a * CELL + 5.5, bv = j * CH + b * CELL + 5.5, B = CELL - 11, park = isPark(i * 2 + a, j * 2 + b, A.a.isb); if (!park) for (let row = 0; row < 2; row++) for (let k = 0; k < 2; k++) { const [x, z] = toXZ(bu + (k + .5) * B / 2, bv + (row + .5) * B / 2), t = R(); if (near(x, z, 9) || holyAt(x, z, 10) || !lotFree(mkBox(x, z, GA, 16, 14, 0))) continue; const h = 'ac'.includes(st) ? 13.6 + t * 14 : st === 'o' ? 14 + t * 10 : st === 't' ? 35 + t * 40 : st === 'i' ? 8 : st === 'k' ? 3 + t * 5 : 6.8 + (t > .7 ? 3.4 : 0); box(x, z, GA, B / 2 - 3 - R() * 5, 15 + R() * 5, h, sooty(rgb(pick(R, PAL[st])), .5), i, j, roof); }
       for (let k = 0; k < (park || lush ? 5 : 1); k++) { const [x, z] = toXZ(bu + R() * B, bv + R() * B), s = 4 + R() * 4; if (!near(x, z, 1)) box(x, z, R() * 3, s, s, s * .9 + 1.5, green, i, j, green.map(v => v * 1.35)); } } }
-  if (!I.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('cell', new THREE.Float32BufferAttribute(Q, 2)); g.setIndex(I); g.computeBoundingSphere();
+  if (!I.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('cell', new THREE.Float32BufferAttribute(Q, 2)); g.setIndex(I); gpuOnly(g);
   const m = new THREE.Mesh(g, FAR.mat || (FAR.mat = farMaterial())); m.matrixAutoUpdate = false; return m;
 }
 function tickFar(all) {
